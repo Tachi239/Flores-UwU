@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Flores para ti 💖</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: black;
+      margin: 0;
+      overflow: hidden;
+      font-size: 6rem;
+    }
+    .flor {
+      animation: cambiarColor 4s infinite alternate;
+      transition: opacity 1s ease-in-out;
+    }
+    @keyframes cambiarColor {
+      0% { color: pink; }
+      25% { color: red; }
+      50% { color: purple; }
+      75% { color: yellow; }
+      100% { color: orange; }
+    }
+  </style>
+</head>
+<body>
+  <div class="flor" id="flor">🌷</div>
+
+  <script>
+    // Lista de flores bonitas 🌸
+    const flores = [
+      "🌷 Tulipanes",
+      "🌺 Alcatraz",
+      "🌹 Rosas",
+      "🌻 Girasoles",
+      "🌸 Orquídeas",
+      "💮 Lirios",
+      "🪻 Lavanda",
+      "🌼 Margaritas",
+      "🌵 Cactus en flor",
+      "🏵️ Dalias",
+      "🌹 Peonías"
+    ];
+
+    let index = 0;
+    const florDiv = document.getElementById("flor");
+
+    // Cambiar flor cada 5 segundos
+    setInterval(() => {
+      index = (index + 1) % flores.length;
+      florDiv.style.opacity = 0;
+
+      setTimeout(() => {
+        florDiv.textContent = flores[index];
+        florDiv.style.opacity = 1;
+      }, 1000); // efecto de fade
+    }, 5000);
+  </script>
+</body>
+</html>
